@@ -8,6 +8,7 @@ app/build/
 # Temp files
 D:/tmp-remotion/
 *.tmp
+*.zip
 
 # OS files
 .DS_Store
