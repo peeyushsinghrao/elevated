@@ -157,4 +157,4 @@ git lfs pull
 ---
 
 ## Project Repo
-🔗 https://github.com/peeyushsinghrao/elevated-esports-reel
+🔗 https://github.com/peeyushsinghrao/elevated

@@ -56,7 +56,7 @@ ffmpeg -version
 
 ```powershell
 # Clone to D: drive (recommended — C: may be low on space)
-git clone https://github.com/peeyushsinghrao/elevated-esports-reel.git D:\elevated-v3
+git clone https://github.com/peeyushsinghrao/elevated.git D:\elevated-v3
 
 cd D:\elevated-v3
 ```
@@ -118,7 +118,7 @@ Before doing ANYTHING else, read these files:
 
 Open Antigravity, set `D:\elevated-v3` as your workspace, then say:
 
-> **"I've set up the elevated-esports-reel project. Pull the brain and catch me up on where we are."**
+> **"I've set up the elevated project. Pull the brain and catch me up on where we are."**
 
 Antigravity will:
 1. `git pull` to get latest

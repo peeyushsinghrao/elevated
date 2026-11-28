@@ -7,7 +7,7 @@ This is the Elevated Esports Free Fire hype reel project by Vaqt.
 Stack: Remotion 4.0.547 · React 19 · TypeScript 5.9 · rspack
 Project root: D:\elevated-v3\ (or cloned equivalent on friend's PC)
 App dir: D:\elevated-v3\app\
-GitHub: https://github.com/peeyushsinghrao/elevated-esports-reel
+GitHub: https://github.com/peeyushsinghrao/elevated
 
 ## CRITICAL: Storage Rules (Read First, Every Time)
 - C: drive is NEARLY FULL (~0.16 GB free). NEVER write temp files to C:.
@@ -60,7 +60,7 @@ GitHub: https://github.com/peeyushsinghrao/elevated-esports-reel
 - Fonts: Bebas Neue (heading), Space Grotesk (body), JetBrains Mono (mono)
 
 ## Git & Collaboration Rules
-- Repo: https://github.com/peeyushsinghrao/elevated-esports-reel
+- Repo: https://github.com/peeyushsinghrao/elevated
 - Both owners: peeyushsinghrao + friend — both push to main
 - ALWAYS git pull before starting any work
 - ALWAYS git pull before git push
