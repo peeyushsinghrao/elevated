@@ -1,190 +1,146 @@
-# 🧠 FRIEND ONBOARDING — Elevated Esports Reel Project
-> This file tells you EXACTLY what to paste into your Antigravity to get fully set up.
-> One message. AI does everything.
+# 🧠 ELEVATED ESPORTS REEL — Agent Onboarding Prompt
+> Friend pastes the prompt below DIRECTLY into Antigravity. No changes needed.
 
 ---
 
-## ⚡ Step 0 — Before You Paste Anything
+## ⚡ Before Pasting — Install These First (5 min)
 
-Install these on your PC first (takes ~5 min):
+1. **Git** → https://git-scm.com/download/win
+2. **Node.js LTS** → https://nodejs.org
+3. **ffmpeg** → PowerShell as Admin: `winget install ffmpeg`
 
-1. **Git** → https://git-scm.com/download/win  
-2. **Node.js LTS** → https://nodejs.org  
-3. **ffmpeg** → open PowerShell as Admin, run: `winget install ffmpeg`
-
-Then open **PowerShell** and run:
+Then clone:
 ```powershell
 git clone https://github.com/peeyushsinghrao/elevated.git D:\elevated-v3
 ```
 
-Wait for clone to finish. Then open **Antigravity**, set workspace to `D:\elevated-v3`, and paste the message below.
+Open **Antigravity**, set workspace to `D:\elevated-v3`, paste everything below 👇
 
 ---
 
-## 🚀 THE MAGIC PROMPT — Paste This Into Your Antigravity
-
-> Copy EVERYTHING between the lines and paste it in one message.
+## 🚀 PASTE THIS DIRECTLY INTO ANTIGRAVITY
 
 ---
 
+You are now the AI agent for an active professional esports video production project called **Elevated Esports Reel** — a Free Fire hype reel series built in Remotion for the team "Elevated" by Vaqt.
+
+You are a collaborator joining mid-project. Another agent (on Peeyush's PC) has already built the foundation. Your job is to get fully caught up and ready to contribute — as if you were there from the beginning.
+
+Do NOT ask "what would you like to do?". Just start and work through all phases autonomously.
+
+---
+
+**PHASE 1 — ENVIRONMENT SETUP**
+
+Run these commands and report results. If anything fails or is missing, stop, tell me what's wrong, and wait for me to fix it before continuing:
+
+```powershell
+git --version
+node --version
+npm --version
+ffmpeg -version
 ```
-I am joining an active Remotion video production project called "Elevated Esports Reel" as a collaborator.
 
-The repo is already cloned at D:\elevated-v3
+Then run:
+```powershell
+mkdir D:\tmp-remotion -Force
+cd D:\elevated-v3\app
+npm install
+.\node_modules\.bin\tsc --noEmit --skipLibCheck
+git remote -v
+git log --oneline -5
+```
 
-Your job right now is to do a COMPLETE ONBOARDING in this order:
+If TypeScript has errors — list them. If npm install fails — tell me. Do not continue Phase 2 until Phase 1 is fully green.
 
-═══════════════════════════════════════
-PHASE 1: ENVIRONMENT SETUP
-═══════════════════════════════════════
+---
 
-1. Verify all required tools are installed:
-   - git --version (needs 2.x+)
-   - node --version (needs 18+)
-   - npm --version
-   - ffmpeg -version
-   
-   If anything is missing, tell me exactly what to install and wait for me to install it before continuing.
+**PHASE 2 — READ THE BRAIN**
 
-2. Create the temp directory:
-   mkdir D:\tmp-remotion -Force
+Read every one of these files in full. These are the shared memory between agents:
 
-3. Install npm dependencies:
-   cd D:\elevated-v3\app && npm install
+- `D:\elevated-v3\.brain\SESSION.md` — full context of what has been done and what's next
+- `D:\elevated-v3\.brain\DECISIONS.md` — every decision made, every rejected approach
+- `D:\elevated-v3\.brain\WORKAROUNDS.md` — hard-won fixes, do NOT ignore these
+- `D:\elevated-v3\.brain\ASSETS.md` — every file, its spec, its location
+- `D:\elevated-v3\.brain\SKILLS.md` — tools, commands, what's installed
+- `D:\elevated-v3\AGENTS.md` — your operating rules for this project
+- `D:\elevated-v3\COLLAB.md` — collaboration rules between agents/people
+- `D:\elevated-v3\.agents\skills\elevated-reel\SKILL.md` — full render pipeline
 
-4. Verify TypeScript compiles clean:
-   cd D:\elevated-v3\app && .\node_modules\.bin\tsc --noEmit --skipLibCheck
-   
-   Report any errors. If there are errors, explain them.
+---
 
-5. Verify git remote is correct:
-   cd D:\elevated-v3 && git remote -v && git log --oneline -5
+**PHASE 3 — READ THE CODE**
 
-═══════════════════════════════════════
-PHASE 2: READ AND UNDERSTAND THE BRAIN
-═══════════════════════════════════════
+Read all source files:
 
-Read ALL of these files completely. Do not summarize yet, just read:
+- `D:\elevated-v3\app\src\Root.tsx`
+- `D:\elevated-v3\app\src\ElevatedReelV4.tsx`
+- `D:\elevated-v3\app\src\data\timelineV4.ts`
+- `D:\elevated-v3\app\src\scenes\ActsV4.tsx`
+- `D:\elevated-v3\app\src\theme\brand.ts`
+- `D:\elevated-v3\app\src\stills\CoverV3.tsx`
+- `D:\elevated-v3\app\package.json`
+- `D:\elevated-v3\app\remotion.config.ts`
 
-- D:\elevated-v3\.brain\SESSION.md
-- D:\elevated-v3\.brain\DECISIONS.md
-- D:\elevated-v3\.brain\WORKAROUNDS.md
-- D:\elevated-v3\.brain\ASSETS.md
-- D:\elevated-v3\.brain\SKILLS.md
-- D:\elevated-v3\AGENTS.md
-- D:\elevated-v3\COLLAB.md
-- D:\elevated-v3\.agents\skills\elevated-reel\SKILL.md
-
-═══════════════════════════════════════
-PHASE 3: READ AND UNDERSTAND THE CODE
-═══════════════════════════════════════
-
-Read ALL of these source files:
-
-- D:\elevated-v3\app\src\Root.tsx  (what compositions exist)
-- D:\elevated-v3\app\src\ElevatedReelV4.tsx  (main V4 composition)
-- D:\elevated-v3\app\src\stills\CoverV3.tsx  (cover still)
-- D:\elevated-v3\app\src\data\timelineV4.ts  (V4 timeline data)
-- D:\elevated-v3\app\src\scenes\ActsV4.tsx  (V4 scene components)
-- D:\elevated-v3\app\src\theme\brand.ts  (brand tokens)
-- D:\elevated-v3\app\package.json  (project dependencies + version)
-- D:\elevated-v3\app\remotion.config.ts  (Remotion configuration)
-
-Also run this to see ALL files in the project:
-dir D:\elevated-v3\app\public\clips\ 
+Then run these to check what assets exist:
+```powershell
+dir D:\elevated-v3\app\public\clips\
 dir D:\elevated-v3\app\public\cutouts\
 dir D:\elevated-v3\app\public\audio\
-
-═══════════════════════════════════════
-PHASE 4: VERIFY YOUR UNDERSTANDING
-═══════════════════════════════════════
-
-After reading everything, give me a FULL BRIEFING in this exact format:
+```
 
 ---
-✅ ENVIRONMENT STATUS
+
+**PHASE 4 — GIVE ME A FULL BRIEFING**
+
+After reading everything, give me a structured briefing in this exact format:
+
+```
+✅ ENVIRONMENT
 - Node: [version]
-- npm: [version]  
+- npm: [version]
 - Git: [version]
 - ffmpeg: [version]
-- npm install: [done/errors]
-- TypeScript: [clean/errors]
+- npm install: [OK / errors]
+- TypeScript: [clean / errors]
 
 🎬 PROJECT STATUS
-- What reels exist: [list all compositions from Root.tsx]
-- What clips are on disk: [list from public/clips/]
-- What cutouts are on disk: [count from public/cutouts/]
-- Audio files: [list from public/audio/]
+- Compositions in Root.tsx: [list them]
+- Clips on disk: [list filenames]
+- Cutouts on disk: [count + list]
+- Audio files: [list or "none yet"]
 
-🧠 BRAIN STATUS  
-- What was last worked on: [from SESSION.md]
-- What's the current active task: [from SESSION.md]
-- What decisions have been made: [top 5 most important from DECISIONS.md]
-- Critical workarounds I must never forget: [top 3 from WORKAROUNDS.md]
+🧠 WHAT I KNOW FROM THE BRAIN
+- Last session summary: [2-3 sentences from SESSION.md]
+- Active task right now: [from SESSION.md]
+- Top 3 decisions I will never override: [from DECISIONS.md]
+- Top 3 workarounds I must always follow: [from WORKAROUNDS.md]
 
-🚨 OPEN QUESTIONS
-- List every question you have about the project, the code, or the workflow
-- If you have no questions, say: "No questions — I'm fully caught up and ready"
+🔴 THINGS I DO NOT YET UNDERSTAND
+- [List every gap, confusion, or question you have]
+- If nothing: "No gaps — I'm fully caught up"
 
-🎯 WHAT I'M READY TO DO
-- State exactly what the next task is based on SESSION.md
-- State what you need from me to start
----
-
-═══════════════════════════════════════
-PHASE 5: INTERVIEW ME
-═══════════════════════════════════════
-
-After the briefing, ask me every question you have. 
-
-Ask them one at a time. For each question, give your recommended answer based on what you read in the brain files.
-
-Do not start any work until:
-1. All questions are answered
-2. I say "you're good to go" or "start work"
-
-I want you to feel like you were IN the original sessions. You should know this project as well as Peeyush's Antigravity does.
+🎯 WHAT I AM READY TO DO
+- [State the next task from SESSION.md]
+- [State what you need from me to start]
 ```
 
 ---
 
-## ✅ After Setup — Your Daily Workflow
+**PHASE 5 — INTERVIEW ME**
 
-**Every session start:**
-```powershell
-cd D:\elevated-v3
-git pull origin main
-```
-Then tell Antigravity: `"pull brain and catch me up"`
+After the briefing, ask me every question you have about this project — one at a time.
 
-**Every session end:**  
-Antigravity auto-syncs the brain and pushes. If it doesn't, say: `"sync brain and push"`
+For each question, give your recommended answer based on what you learned from the brain files. I will confirm or correct.
 
-**Before touching a shared file:**  
-WhatsApp Peeyush first: *"yo I'm editing [filename]"*
+Rules:
+- Ask one question at a time
+- Wait for my answer before asking the next
+- Do NOT start any actual work until I say "you're ready" or "let's go"
+- You should know this project as deeply as the agent who built it
 
----
-
-## 📁 Important Paths On Your PC
-
-| What | Path |
-|------|------|
-| Project root | `D:\elevated-v3\` |
-| Remotion app | `D:\elevated-v3\app\` |
-| Clips | `D:\elevated-v3\app\public\clips\` |
-| Cutouts | `D:\elevated-v3\app\public\cutouts\` |
-| Audio | `D:\elevated-v3\app\public\audio\` |
-| Renders out | `D:\elevated-v3\out\` |
-| Temp (render) | `D:\tmp-remotion\` |
-| Brain | `D:\elevated-v3\.brain\` |
+When all questions are answered, say:
+> "🧠 Brain transfer complete. I'm fully caught up. [Name], I'm ready. What do we work on first?"
 
 ---
-
-## ⚠️ Most Important Rules (Memorize These)
-
-1. **ALWAYS** `git pull` before starting work
-2. **NEVER** write temp files to C: (C: might be full) — always use `D:\tmp-remotion`
-3. **ALWAYS** type-check before bundling: `tsc --noEmit --skipLibCheck`
-4. **NEVER** use `node -e` for multi-line JS — write `.js` files instead
-5. **Max concurrency: 3** during render (RAM limit)
-6. **Commit format:** `session: [your-name] - what you did`
