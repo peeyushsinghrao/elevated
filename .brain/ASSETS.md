@@ -1,5 +1,7 @@
 # 📦 ASSETS REGISTRY — Elevated Esports Reel Project
 > Every important file, where it is, and its verified spec.
+> **Google Drive Assets Mirror (Public):** https://drive.google.com/drive/folders/1F_2I-0whXaziLfLksz3J0IBrhttzoV9R
+> **Direct ZIP (`elevated-assets.zip`, 162.7 MB):** https://drive.google.com/file/d/1DkoFMzEIRfTMelID3EIU8B53dhT8jKgk/view?usp=drivesdk (File ID: `1DkoFMzEIRfTMelID3EIU8B53dhT8jKgk`)
 
 ---
 

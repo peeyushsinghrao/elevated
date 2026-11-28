@@ -44,12 +44,24 @@ ffmpeg -version
 Then run:
 ```powershell
 mkdir D:\tmp-remotion -Force
+mkdir D:\elevated-v3\app\public -Force
 cd D:\elevated-v3\app
 npm install
 .\node_modules\.bin\tsc --noEmit --skipLibCheck
 git remote -v
 git log --oneline -5
 ```
+
+**BINARY ASSETS (Clips, Cutouts, Audio — NOT in GitHub):**
+If `D:\elevated-v3\app\public\clips\` is missing or empty, download `elevated-assets.zip` (162.7 MB) from Google Drive and extract it into `D:\elevated-v3\app\public\`:
+- **Drive Folder (Public):** `https://drive.google.com/drive/folders/1F_2I-0whXaziLfLksz3J0IBrhttzoV9R`
+- **Direct ZIP Link:** `https://drive.google.com/file/d/1DkoFMzEIRfTMelID3EIU8B53dhT8jKgk/view?usp=drivesdk` (File ID: `1DkoFMzEIRfTMelID3EIU8B53dhT8jKgk`)
+- Try `gdrive readonly download 1DkoFMzEIRfTMelID3EIU8B53dhT8jKgk --output D:\elevated-v3\elevated-assets.zip` or `python -m pip install gdown && gdown 1DkoFMzEIRfTMelID3EIU8B53dhT8jKgk -O D:\elevated-v3\elevated-assets.zip`.
+- Once downloaded, extract with:
+  ```powershell
+  Expand-Archive -Path "D:\elevated-v3\elevated-assets.zip" -DestinationPath "D:\elevated-v3\app\public" -Force
+  ```
+- If automated download fails (e.g. Drive auth/virus-scan prompt), tell the user to download `elevated-assets.zip` from `https://drive.google.com/drive/folders/1F_2I-0whXaziLfLksz3J0IBrhttzoV9R` and place it at `D:\elevated-v3\elevated-assets.zip`, then extract it.
 
 If TypeScript has errors — list them. If npm install fails — tell me. Do not continue Phase 2 until Phase 1 is fully green.
 
