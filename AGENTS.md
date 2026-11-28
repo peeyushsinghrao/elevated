@@ -76,13 +76,38 @@ When user says "done", "bye", "stopping", "pausing", or after 30 mins of active 
 4. Update D:\elevated-v3\.brain\ASSETS.md if any files changed
 5. git add .brain/ && git commit -m "session: [NAME] - brain sync [DATE]" && git push
 
-## Session Start Protocol (Read Brain First)
-When starting a new session in this project:
-1. git pull origin main
-2. Read D:\elevated-v3\.brain\SESSION.md
-3. Read D:\elevated-v3\.brain\DECISIONS.md
-4. Confirm current status to user: "I'm caught up. Here's where we are: [summary]"
-5. Then proceed with work
+## Session Start Protocol — MANDATORY (Do This Every Time)
+
+### For peeyushsinghrao (returning sessions):
+1. git -C D:\elevated-v3 pull origin main
+2. Read .brain/SESSION.md
+3. Read .brain/DECISIONS.md (skim for new entries)
+4. Confirm: "I'm caught up. Here's where we are: [2-line summary]. Ready to continue."
+5. Then proceed.
+
+### For NEW collaborator (first time setup):
+When user mentions "I'm new", "just cloned", "first time", or pastes the onboarding prompt:
+1. Run environment checks: git, node, npm, ffmpeg versions
+2. Run: cd D:\elevated-v3\app && npm install
+3. Create: mkdir D:\tmp-remotion -Force
+4. Run: cd D:\elevated-v3\app && .\node_modules\.bin\tsc --noEmit --skipLibCheck
+5. Read ALL brain files:
+   - .brain/SESSION.md
+   - .brain/DECISIONS.md
+   - .brain/WORKAROUNDS.md
+   - .brain/ASSETS.md
+   - .brain/SKILLS.md
+6. Read ALL source files:
+   - app/src/Root.tsx
+   - app/src/ElevatedReelV4.tsx
+   - app/src/data/timelineV4.ts
+   - app/src/scenes/ActsV4.tsx
+   - app/src/theme/brand.ts
+   - app/package.json
+7. List all files in public/clips/, public/cutouts/, public/audio/
+8. Give FULL briefing: environment status, project status, brain status, open questions
+9. INTERVIEW the user: ask every question you have, one at a time
+10. Do NOT start any work until user says "you're good to go"
 
 ## Quality Verification Before Full Render
 Always do this before a full render:
