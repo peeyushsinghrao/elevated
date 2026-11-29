@@ -3,16 +3,27 @@ import { Composition, Folder, Still } from 'remotion';
 import { ElevatedReelV2 } from './ElevatedReelV2';
 import { ElevatedReelV3 } from './ElevatedReelV3';
 import { ElevatedReelV4 } from './ElevatedReelV4';
+import { ElevatedReelV5 } from './ElevatedReelV5';
 import { ReelCover01, Carousel01Slide, HighlightIconCover } from './stills/InstagramGraphics';
 import { ReelCover01V3 } from './stills/CoverV3';
 import { FPS, DURATION_IN_FRAMES } from './data/timeline';
 import { DURATION_IN_FRAMES as V3_DURATION, FPS as V3_FPS } from './data/timelineV3';
 import { DURATION_IN_FRAMES_V4, FPS_V4 } from './data/timelineV4';
+import { DURATION_IN_FRAMES_V5, FPS_V5 } from './data/timelineV5';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Folder name="Reels">
+        <Composition
+          id="ElevatedReelV5"
+          component={ElevatedReelV5}
+          durationInFrames={DURATION_IN_FRAMES_V5}
+          fps={FPS_V5}
+          width={1080}
+          height={1920}
+          defaultProps={{}}
+        />
         <Composition
           id="ElevatedRecruitmentReelV4"
           component={ElevatedReelV4}
