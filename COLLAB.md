@@ -5,10 +5,37 @@
 
 ## Team
 
-| Name | GitHub | Antigravity Session | Owns |
-|------|--------|---------------------|------|
-| Peeyush | peeyushsinghrao | ffaf60f4-4be9-4654-ae66-b764a71c0eeb | Project setup, V4, Reel 2 structure |
-| Friend | (add GitHub here) | (new session on friend's PC) | To be assigned |
+| Name | GitHub | Machine Root | Antigravity Session | Owns |
+|------|--------|--------------|---------------------|------|
+| Peeyush | `peeyushsinghrao` | `D:\elevated-v3` | `ffaf60f4-4be9-4654-ae66-b764a71c0eeb` | Project setup, V4, Reel 2 direction, `D:\` workstation |
+| Amrish / Samay | `samaysharma29` (`samaysharma29@users.noreply.github.com`) | `C:\project\elevated-v3` | Onboarded 2026-11-28 | V4 render QA, Reel 2 (`ElevatedReelV5.tsx`, `ActsV5.tsx`, `timelineV5.ts`), preview scripts, `C:\` workstation |
+
+---
+
+## Machine Path & Tool Mapping (`D:\` vs `C:\`)
+
+> **Rule:** Never overwrite Peeyush's `D:\` commands or break `D:\` assumptions. Both workstations share this repo via `.brain/` and `COLLAB.md`.
+
+| Resource | Peeyush (`D:\` PC) | Amrish / Samay (`C:\` PC — no `D:` drive) |
+|----------|--------------------|-------------------------------------------|
+| Repo Root | `D:\elevated-v3\` | `C:\project\elevated-v3\` |
+| Remotion App | `D:\elevated-v3\app\` | `C:\project\elevated-v3\app\` |
+| Temp Dir (`TEMP`/`TMP`/`TMPDIR`) | `D:\tmp-remotion` | `C:\tmp-remotion` |
+| Outputs / Renders | `D:\elevated-v3\out\` | `C:\project\elevated-v3\out\` |
+| Preview Stills | `D:\elevated-v3\previews\` | `C:\project\elevated-v3\previews\` |
+| Helper Scripts | `D:\elevated-v3\scripts\` | `C:\project\elevated-v3\scripts\` |
+| RAM & Concurrency | `~1.3 GB` free → `--concurrency=3` max | **`0.48–0.71 GB` free** → `--concurrency=2` (fallback `1`) |
+| Rust Video Cache Flag | Optional | **Required:** `--offthreadvideo-cache-size-in-bytes=536870912` (prevents 4MB cache eviction on `clip-clutch-vertical.mp4`) |
+| Git Binary | `git` (PATH) | `C:\Users\Amrish Sharma\PortableGit\cmd\git.exe` (`2.47.1.windows.2`) |
+| ffmpeg / ffprobe | `ffmpeg` (PATH) | `C:\Users\Amrish Sharma\ffmpeg\ffmpeg.exe` (`9.1`) |
+| Node / npm | Node 18+ LTS | `C:\Program Files\nodejs\node.exe` (`v24.13.1`) / `npm` (`11.8.0`) |
+
+### Amrish / Samay (`C:\`) PowerShell Environment Setup
+```powershell
+$env:PATH = "C:\Users\Amrish Sharma\ffmpeg;C:\Users\Amrish Sharma\PortableGit\cmd;$env:PATH"
+$env:TEMP = "C:\tmp-remotion"; $env:TMP = "C:\tmp-remotion"; $env:TMPDIR = "C:\tmp-remotion"
+mkdir C:\tmp-remotion -Force
+```
 
 ---
 
@@ -16,8 +43,12 @@
 
 ### Rule 1: ALWAYS Pull Before Starting
 ```powershell
+# Peeyush (D:\):
 cd D:\elevated-v3
 git pull origin main
+
+# Amrish / Samay (C:\):
+& "C:\Users\Amrish Sharma\PortableGit\cmd\git.exe" -C "C:\project\elevated-v3" pull origin main
 ```
 No exceptions. If you don't pull first, you'll get conflicts.
 
@@ -41,7 +72,7 @@ session: [NAME] - what was done
 
 Examples:
 session: peeyushsinghrao - built act 1-3 for reel 2, added VO sync
-session: friend - added glitch transitions, fixed clip timing
+session: SAMAY - built ElevatedReelV5, rendered V4 & V5, updated shared brain
 ```
 
 ### Rule 5: Brain Sync at End of Every Session
@@ -57,19 +88,19 @@ git log --oneline -3
 
 > To avoid conflicts, each person "owns" certain files. Only the owner edits that file unless coordinated.
 
-### Peeyush (peeyushsinghrao) owns:
-- `app/src/Root.tsx` — composition registry
-- `app/src/ElevatedReelV4.tsx`
-- `.brain/` — brain documents (auto-managed)
-- `AGENTS.md`
-- `SETUP.md`, `COLLAB.md`
+### Peeyush (`peeyushsinghrao`) owns:
+- `app/src/Root.tsx` — composition registry (shared; coordinate before editing)
+- `app/src/ElevatedReelV4.tsx`, `app/src/scenes/ActsV4.tsx`, `app/src/data/timelineV4.ts`
+- `AGENTS.md`, `SETUP.md`, `ONBOARDING.md`
 
-### Friend owns:
-- (to be assigned based on what they work on)
-- Suggested: specific scene/act files, specific asset cutouts
+### Amrish / Samay (`samaysharma29`) owns:
+- `app/src/ElevatedReelV5.tsx`, `app/src/scenes/ActsV5.tsx`, `app/src/data/timelineV5.ts`
+- `scripts/preview_v4.js`, `scripts/preview_v5.js`
+- `C:\` machine overrides in `.brain/` and `COLLAB.md` (preserving `D:\` sections)
 
 ### Shared (coordinate before editing):
 - `app/src/Root.tsx` (always WhatsApp first)
+- `.brain/*.md`, `COLLAB.md`, `.gitignore`
 - Any file both are actively developing
 
 ---
@@ -115,26 +146,29 @@ For `.brain/` conflicts — always keep BOTH versions (merge them, don't delete)
 
 ### If Remotion is acting weird after a pull:
 ```powershell
+# Peeyush (D:\):
 cd D:\elevated-v3\app
 npm install  # reinstall deps in case package.json changed
 .\node_modules\.bin\tsc --noEmit --skipLibCheck  # check for TS errors
+
+# Amrish / Samay (C:\):
+$env:TEMP="C:\tmp-remotion"; $env:TMP="C:\tmp-remotion"; $env:TMPDIR="C:\tmp-remotion"
+cd C:\project\elevated-v3\app
+.\node_modules\.bin\tsc --noEmit --skipLibCheck
+# Always render with: --concurrency=2 --offthreadvideo-cache-size-in-bytes=536870912
 ```
 
 ---
 
-## Git LFS — Large Files
+## Large Binary Media (Non-LFS Local Workflow)
 
-All video and image assets are tracked via Git LFS:
-- `.mp4`, `.mov`, `.webm` — video clips
-- `.png`, `.jpg`, `.jpeg` — cutouts and images
-- `.wav`, `.mp3`, `.m4a` — audio files
+Per repo commit `2563a39d` ("remove LFS requirement"), large binary media are stored locally and **excluded from non-LFS Git** via `.gitignore`:
+- `out/*.mp4` — rendered reels (`elevated-reel-v4*.mp4`, `elevated-reel-v5*.mp4`)
+- `app/public/` — source clips (`.mp4`), cutouts (`.png`), audio (`.wav`, `.mp3`), fonts
+- `previews/` — local preview PNG stills (`previews/v4/`, `previews/v5/`)
+- `C:/tmp-remotion/` and `D:/tmp-remotion/` — Remotion temp frame caches
 
-**You don't need to do anything special** — LFS handles it automatically once installed (`git lfs install`).
-
-If a large file isn't downloading:
-```powershell
-git lfs pull
-```
+Never force-add `*.mp4` or large media packs to non-LFS Git; transfer clips/cutouts/renders out-of-band (Drive/WhatsApp/direct). Small PNG covers/stills may be added explicitly if needed.
 
 ---
 

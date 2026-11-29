@@ -1,12 +1,14 @@
 # Node
 node_modules/
 npm-debug.log*
+app/package-lock.json
 
 # Remotion build (can be rebuilt)
 app/build/
 
 # Temp files
 D:/tmp-remotion/
+C:/tmp-remotion/
 *.tmp
 
 # OS files
@@ -18,8 +20,10 @@ desktop.ini
 .vscode/settings.json
 .idea/
 
-# Rendered outputs (tracked via LFS — keep in .gitattributes)
-# out/ is tracked via LFS, so do NOT ignore it
+# Large binary media, local previews & rendered MP4s (non-LFS Git hygiene)
+out/*.mp4
+previews/
+app/public/
 
 # Scripts output
 scripts/*.js.map

@@ -1,103 +1,126 @@
 # 📦 ASSETS REGISTRY — Elevated Esports Reel Project
 > Every important file, where it is, and its verified spec.
+> Paths apply to both Peeyush (`D:\elevated-v3\`) and Amrish/Samay (`C:\project\elevated-v3\`).
 
 ---
 
-## 🎬 Source Clips (`D:\elevated-v3\app\public\clips\`)
+## 🎬 Source Clips (`app/public/clips/` — 7 Portrait 1080×1920 @ 60fps Approved)
 
 | File | Resolution | FPS | Duration | Status |
 |------|-----------|-----|----------|--------|
-| `clip-clutch-vertical.mp4` | 1080×1920 | 60 | 5s | ✅ Verified |
-| `clip-finals-gloo-v4.mp4` | 1080×1920 | 60 | 13s | ✅ Verified |
-| `clip-lan-players-v4.mp4` | 1080×1920 | 59.94 | 5s | ✅ Verified |
-| `clip-mobile-hands-v4.mp4` | 1080×1920 | 59.94 | 4s | ✅ Verified |
-| `clip-sniper-fight-v4.mp4` | 1080×1920 | 60 | 5s | ✅ Verified |
-| `clip-squad-lineup-v4.mp4` | 1080×1920 | 59.94 | 4s | ✅ Re-cut from aftermovie |
-| `clip-trophy-crowd-v4.mp4` | 1080×1920 | 59.94 | 3.5s | ✅ Verified |
+| `clip-clutch-vertical.mp4` | 1080×1920 | 60 | 5s (300f) | ✅ Verified (used in V4 & V5) |
+| `clip-finals-gloo-v4.mp4` | 1080×1920 | 60 | 13s (780f) | ✅ Verified (used in V4 & V5) |
+| `clip-lan-players-v4.mp4` | 1080×1920 | 59.94 | 5s (300f) | ✅ Verified (used in V4 & V5) |
+| `clip-mobile-hands-v4.mp4` | 1080×1920 | 59.94 | 4s (240f) | ✅ Verified (used in V4 & V5) |
+| `clip-sniper-fight-v4.mp4` | 1080×1920 | 60 | 5s (300f) | ✅ Verified (used in V4 & V5) |
+| `clip-squad-lineup-v4.mp4` | 1080×1920 | 59.94 | 4s (240f) | ✅ Re-cut from aftermovie (used in V4 & V5) |
+| `clip-trophy-crowd-v4.mp4` | 1080×1920 | 59.94 | 3.5s (210f) | ✅ Verified (used in V4 & V5) |
 
-**Source aftermovie:** `D:\elevated-v3\downloads\ffmic-aftermovie-clip.mp4`
-
----
-
-## 🖼️ Cutouts (`D:\elevated-v3\app\public\cutouts\`) — 19 total
-
-| File | Dimensions | Notes |
-|------|-----------|-------|
-| `ff-duo-chars.png` | 923×932 RGBA | Fixed: orange halo removed |
-| `map-bermuda-sq.png` | 1080×1080 RGBA | Fixed: replaced 454×454 with 1080×1080 crop |
-| `map-bermuda-full.png` | Full size | Source for bermuda crop |
-| (16 others) | Various RGBA | Unchanged, verified |
+*(Plus 6 legacy `1080×608 @ 30fps` landscape clips on disk — excluded from portrait reels.)*  
+**Source aftermovie (Peeyush PC):** `D:\elevated-v3\downloads\ffmic-aftermovie-clip.mp4`
 
 ---
 
-## 🏗️ Build Output
+## 🖼️ Cutouts (`app/public/cutouts/`) — 19 total
+
+| File | Dimensions | Notes / Reel Usage |
+|------|-----------|--------------------|
+| `suit-torso.png` | 880×1161 RGBA | Crisp halo-free 3-piece suit (used in V5 Act 2 Cut 5 with `wolf-head-circle.png`) |
+| `wolf-head-circle.png` | 512×512 RGBA | Clean slate/silver wolf head, no yellow border (used in V5 `CornerVaqtBadgeV5`, Cut 5, Cut 14) |
+| `elevated-logo-transparent.png` | 1000×1000 RGBA | Rounded-square crest (`borderRadius: 68–72`, `scale(1.03)`) — used in V4 & V5 Act 3/5 |
+| `team-huddle.png` | 1080×1920 RGB24 | 5 players over BR map; graded dark-emerald in V5 Act 2 Cut 7 |
+| `roundtable-clean.png` | 720×720 RGBA | 5 chairs around hologram table (`hue-rotate(115deg)` emerald grade in V5 Cut 13; also V4) |
+| `ff-guns.png` | 860×767 RGBA | Crossed sniper + AR cutout (used in V4 Cut 5 & subtle V5 Cut 16 watermark) |
+| `map-bermuda-sq.png` | 1080×1080 RGBA | Fixed: replaced 454×454 with 1080×1080 crop (used in V4 & V5 Act 1 Cut 4 blueprint) |
+| `map-bermuda-full.png` | Full size | Source for bermuda crop (used in V4 Cut 8) |
+| `ff-duo-chars.png` | 923×932 RGBA | Fixed: orange halo removed (used in V4; excluded from V5 due to red/yellow palette clash) |
+| `ff-female-char.png` | 860×1014 RGBA | Used in V4 Act 5 Cut 17 |
+| (9 others) | Various RGBA | Legacy/V4 cutouts (`vaqt-badge.png`, `suited-wolf-authority.png`, `torn-notes.png`, `chalkboard-clean.png`, `map-kalahari-sq.png`, etc. — rejected for V5) |
+
+---
+
+## 🎵 Audio (`app/public/audio/`)
+
+| File | Duration | Spec / Loudness | Purpose |
+|------|----------|-----------------|---------|
+| `master-v5.wav` | `36.000000s` (`2160f`) | 48kHz stereo `pcm_s16le`, **`-14.0 LUFS` / `-1.0 dBFS`** | **Canonical Reel 2 (`ElevatedReelV5`) master** (trimmed VO + ducked `bed-cyberpunk.mp3` `-ss 12.1` + synthesized SFX) |
+| `voiceover-v5.mp3` | `36.000000s` (`2160f`) | 48kHz stereo `mp3` 192k (`865,197` bytes) | Trimmed Reel 2 Hinglish VO (`afade=t=out:st=33.5:d=0.3`) |
+| `voiceover-v5-raw.mp3` | `41.261875s` | 48kHz stereo `mp3` 192k (`991,917` bytes) | Untrimmed raw VO extract from `voice over .mp4` (SHA-256 `E40C52BF...`) |
+| `master-v3.wav` | `40.500000s` (`2430f`) | 48kHz stereo `pcm_s16le`, `-14.0 LUFS` | Canonical V4 (`ElevatedRecruitmentReelV4`) master |
+| `voiceover.mp3` | `40.4119s` | 48kHz stereo `mp3` 192k, `-16.4 LUFS` | V1–V4 dry VO |
+| `bed-cyberpunk.mp3` | `99.7355s` | 44.1kHz stereo `mp3` 256k, `-10.8 LUFS` | Instrumental dark synth BGM (V5 beat drop at `19.20s` via `-ss 12.1`) |
+| `master-trap.mp3` | `99.3233s` | 44.1kHz stereo `mp3` 256k, `-13.3 LUFS` | Legacy BGM (has English rap vocals ~12s — unused in V5) |
+| `master-mix.wav` | `40.5000s` | 48kHz stereo `pcm_s16le` | Earlier V1–V3 mix |
+
+---
+
+## 🏗️ Build Output & Renders (`app/build/`, `out/`, `previews/`)
 
 | Path | Description |
 |------|-------------|
-| `D:\elevated-v3\app\build\` | Remotion bundle (compiled) |
-| `D:\elevated-v3\out\` | Final rendered videos |
-| `D:\elevated-v3\out\cover-v4.png` | Cover still (ReelCover01V3) |
-| `D:\elevated-v3\previews\v4_stills\` | Preview stills frames 115–2300 |
-| `D:\elevated-v3\previews\v4_stills\seek_test.mp4` | 8-frame seek test clip |
+| `app/build/` | Remotion rspack bundle (compiled locally) |
+| `out/elevated-reel-v4.mp4` | V4 full render (`2430f`, `40.50s`, `35,199,602` bytes) — local, excluded from non-LFS Git |
+| `out/elevated-reel-v4-web.mp4` | V4 `-movflags +faststart` web remux (`35,199,603` bytes, `h264x1080x1920xyuv420pxbt709x60/1`) |
+| `out/elevated-reel-v5.mp4` | Reel 2 (`ElevatedReelV5`) full render (`2160f`, `36.00s`, `25,717,783` bytes) — local, excluded from non-LFS Git |
+| `out/elevated-reel-v5-web.mp4` | Reel 2 `-movflags +faststart` web remux (`25,717,784` bytes, `h264x1080x1920xyuv420pxbt709x60/1`, `-14.0 LUFS`) |
+| `D:\elevated-v3\out\cover-v4.png` | Cover still (`ReelCover01V3`, rendered on Peeyush PC) |
+| `D:\elevated-v3\previews\v4_stills\` | Peeyush preview stills frames 115–2300 + `seek_test.mp4` |
+| `C:\project\elevated-v3\previews\v4\` | 15 V4 preview PNGs (`f_0060.png`–`f_2340.png`) |
+| `C:\project\elevated-v3\previews\v5\` | 20 V5 preview PNGs (`f_0000.png`–`f_2130.png`) |
 
 ---
 
-## 📝 Scripts
+## 📝 Scripts (`scripts/`)
 
 | Path | Purpose |
 |------|---------|
-| `D:\elevated-v3\scripts\preview_v4.js` | Renders preview stills + seek test |
+| `scripts/preview_v4.js` | Renders 15 preview stills across Acts 1–6 of `ElevatedRecruitmentReelV4` |
+| `scripts/preview_v5.js` | Renders 20 preview stills across Acts 1–5 of `ElevatedReelV5` |
 
 ---
 
-## 🎵 Audio (Reel 2 — Pending)
-
-| Path | Description |
-|------|-------------|
-| `D:\elevated-v3\app\public\audio\` | Drop voiceover file here when received |
-
----
-
-## 🎞️ Compositions (Registered in Root.tsx)
+## 🎞️ Compositions (Registered in `app/src/Root.tsx`)
 
 | Composition ID | Duration | Status |
 |---------------|---------|--------|
-| `ElevatedRecruitmentReelV4` | 40.5s (2430 frames @ 60fps) | ✅ Built, ❌ Not rendered |
-| `ReelCover01V3` | Cover still | ✅ Rendered → `out/cover-v4.png` |
-| Reel 2 / V5 | TBD (waiting for VO) | 🔴 Not started |
+| `ElevatedReelV5` | `36.00s` (`2160 frames @ 60fps`) | ✅ Built, Previewed (20 stills), Rendered & Verified |
+| `ElevatedRecruitmentReelV4` | `40.50s` (`2430 frames @ 60fps`) | ✅ Built, Previewed (15 stills), Rendered & Verified |
+| `ElevatedRecruitmentReelV3` | Legacy V3 | ✅ Legacy reference |
+| `ElevatedRecruitmentReelV2` | Legacy V2 | ✅ Legacy reference |
+| `ReelCover01V3` | Cover still | ✅ Rendered → `D:\elevated-v3\out\cover-v4.png` |
 
 ---
 
 ## 📁 Project Directory Structure
 
 ```
-D:\elevated-v3\
+D:\elevated-v3\  (or C:\project\elevated-v3\)
 ├── app\                          ← Remotion project root
 │   ├── src\
-│   │   ├── Root.tsx              ← Compositions registry
-│   │   ├── ElevatedReelV4.tsx   ← V4 main composition
-│   │   ├── CoverV3.tsx          ← Cover composition (fixed)
+│   │   ├── Root.tsx              ← Compositions registry (V5, V4, V3, V2, Covers, Highlights)
+│   │   ├── ElevatedReelV5.tsx    ← Reel 2 main composition (2160f @ 60fps)
+│   │   ├── ElevatedReelV4.tsx    ← V4 main composition (2430f @ 60fps)
+│   │   ├── CoverV3.tsx           ← Cover composition (fixed)
+│   │   ├── data\
+│   │   │   ├── timelineV5.ts     ← V5 palette, safe zones, acts, 20-cut timeline
+│   │   │   └── timelineV4.ts     ← V4 timeline
 │   │   └── scenes\
-│   │       └── ActsV4.tsx       ← V4 act components
-│   ├── public\
-│   │   ├── clips\               ← All source video clips
-│   │   ├── cutouts\             ← All PNG cutouts (19 files)
-│   │   ├── fonts\               ← Bebas Neue, Space Grotesk, JetBrains Mono
-│   │   └── audio\               ← (empty, waiting for Reel 2 VO)
-│   ├── build\                   ← Remotion bundle output
-│   └── node_modules\
-├── out\                         ← Rendered video outputs
-├── previews\                    ← Preview stills
-├── scripts\                     ← Node helper scripts
-├── downloads\                   ← Source downloads (aftermovie etc.)
-├── .brain\                      ← 🧠 Shared brain (this folder)
-├── .agents\                     ← Antigravity skills
+│   │       ├── ActsV5.tsx        ← V5 Acts 1–5 + CornerVaqtBadgeV5
+│   │       └── ActsV4.tsx        ← V4 act components
+│   ├── public\                   ← Local media (clips/, cutouts/, fonts/, audio/) — ignored in Git
+│   ├── build\                    ← Remotion bundle output (ignored in Git)
+│   └── node_modules\             ← Dependencies + .remotion headless shell cache
+├── out\                          ← Rendered MP4 outputs (ignored in non-LFS Git)
+├── previews\                     ← Preview stills (v4/, v5/, v4_stills/ — ignored in Git)
+├── scripts\                      ← Node helper scripts (preview_v4.js, preview_v5.js)
+├── downloads\                    ← Source downloads on Peeyush PC (aftermovie etc.)
+├── .brain\                       ← 🧠 Shared brain (tracked in Git)
+├── .agents\                      ← Antigravity skills (tracked in Git)
 │   └── skills\
 │       └── elevated-reel\
 │           └── SKILL.md
-├── AGENTS.md                    ← Auto-loaded rules for Antigravity
-├── SETUP.md                     ← Friend onboarding guide
-├── COLLAB.md                    ← Collaboration rules
-├── .gitattributes               ← Git LFS config
-└── README.md                    ← Project overview
+├── AGENTS.md                     ← Auto-loaded rules for Antigravity
+├── SETUP.md                      ← Collaborator onboarding guide
+├── COLLAB.md                     ← Collaboration rules (D:\ & C:\)
+└── README.md                     ← Project overview
 ```
