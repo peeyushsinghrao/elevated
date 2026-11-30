@@ -60,15 +60,17 @@
 
 | Path | Description |
 |------|-------------|
-| `app/build/` | Remotion rspack bundle (compiled locally) |
-| `out/elevated-reel-v4.mp4` | V4 full render (`2430f`, `40.50s`, `35,199,602` bytes) — local, excluded from non-LFS Git |
-| `out/elevated-reel-v4-web.mp4` | V4 `-movflags +faststart` web remux (`35,199,603` bytes, `h264x1080x1920xyuv420pxbt709x60/1`) |
-| `out/elevated-reel-v5.mp4` | Reel 2 (`ElevatedReelV5`) full render (`2160f`, `36.00s`, `25,717,783` bytes) — local, excluded from non-LFS Git |
-| `out/elevated-reel-v5-web.mp4` | Reel 2 `-movflags +faststart` web remux (`25,717,784` bytes, `h264x1080x1920xyuv420pxbt709x60/1`, `-14.0 LUFS`) |
+| `app/build/` | Remotion rspack bundle (ignored in Git; regenerated via `remotion bundle`) |
+| `out/elevated-reel-v4.mp4` | V4 full render (`2430f`, `40.50s`, `35,199,602` bytes) — tracked via Git LFS |
+| `out/elevated-reel-v4-web.mp4` | V4 `-movflags +faststart` web remux (`35,199,603` bytes, `h264x1080x1920xyuv420pxbt709x60/1`) — Git LFS |
+| `out/elevated-reel-v5.mp4` | Reel 2 (`ElevatedReelV5`) full render (`2160f`, `36.00s`, `25,717,783` bytes) — Git LFS |
+| `out/elevated-reel-v5-web.mp4` | Reel 2 `-movflags +faststart` web remux (`25,717,784` bytes, `h264x1080x1920xyuv420pxbt709x60/1`, `-14.0 LUFS`) — Git LFS |
+| `out/cover-v5.png` | Reel 2 9:16 IG-grid-safe cover still (`ReelCover02V5`, `1080×1920`) — Git LFS |
+| `out/carousels/v5/slide-1..5.png` | Reel 2 5-slide cross-platform carousel deck (`Carousel02Slide1..5`, `1080×1350`) — Git LFS |
 | `D:\elevated-v3\out\cover-v4.png` | Cover still (`ReelCover01V3`, rendered on Peeyush PC) |
 | `D:\elevated-v3\previews\v4_stills\` | Peeyush preview stills frames 115–2300 + `seek_test.mp4` |
-| `C:\project\elevated-v3\previews\v4\` | 15 V4 preview PNGs (`f_0060.png`–`f_2340.png`) |
-| `C:\project\elevated-v3\previews\v5\` | 20 V5 preview PNGs (`f_0000.png`–`f_2130.png`) |
+| `previews/v4/` | 15 V4 preview PNGs (`f_0060.png`–`f_2340.png`) — Git LFS |
+| `previews/v5/` | 20 V5 preview PNGs (`f_0000.png`–`f_2130.png`) — Git LFS |
 
 ---
 
@@ -78,6 +80,8 @@
 |------|---------|
 | `scripts/preview_v4.js` | Renders 15 preview stills across Acts 1–6 of `ElevatedRecruitmentReelV4` |
 | `scripts/preview_v5.js` | Renders 20 preview stills across Acts 1–5 of `ElevatedReelV5` |
+| `scripts/render_carousel_v5.js` | Renders `out/cover-v5.png` + `out/carousels/v5/slide-1..5.png` via `selectComposition` |
+| `scripts/export_chat_archive.py` | Exports scrubbed full chat & thinking archive into `.brain/CHAT_FULL_ARCHIVE.md` & `.brain/TEAMWORK_RUN_LOG.md` |
 
 ---
 
@@ -86,6 +90,8 @@
 | Composition ID | Duration | Status |
 |---------------|---------|--------|
 | `ElevatedReelV5` | `36.00s` (`2160 frames @ 60fps`) | ✅ Built, Previewed (20 stills), Rendered & Verified |
+| `ReelCover02V5` | Still (`1080×1920`) | ✅ Rendered → `out/cover-v5.png` |
+| `Carousel02Slide1..5` | 5 Stills (`1080×1350`) | ✅ Rendered → `out/carousels/v5/slide-1..5.png` |
 | `ElevatedRecruitmentReelV4` | `40.50s` (`2430 frames @ 60fps`) | ✅ Built, Previewed (15 stills), Rendered & Verified |
 | `ElevatedRecruitmentReelV3` | Legacy V3 | ✅ Legacy reference |
 | `ElevatedRecruitmentReelV2` | Legacy V2 | ✅ Legacy reference |
@@ -102,24 +108,31 @@ D:\elevated-v3\  (or C:\project\elevated-v3\)
 │   │   ├── Root.tsx              ← Compositions registry (V5, V4, V3, V2, Covers, Highlights)
 │   │   ├── ElevatedReelV5.tsx    ← Reel 2 main composition (2160f @ 60fps)
 │   │   ├── ElevatedReelV4.tsx    ← V4 main composition (2430f @ 60fps)
-│   │   ├── CoverV3.tsx           ← Cover composition (fixed)
+│   │   ├── stills\
+│   │   │   ├── CarouselV5.tsx    ← V5 9:16 cover + 5× 1080×1350 carousel slides
+│   │   │   ├── CoverV3.tsx       ← V4 cover composition
+│   │   │   └── InstagramGraphics.tsx
 │   │   ├── data\
 │   │   │   ├── timelineV5.ts     ← V5 palette, safe zones, acts, 20-cut timeline
 │   │   │   └── timelineV4.ts     ← V4 timeline
 │   │   └── scenes\
 │   │       ├── ActsV5.tsx        ← V5 Acts 1–5 + CornerVaqtBadgeV5
 │   │       └── ActsV4.tsx        ← V4 act components
-│   ├── public\                   ← Local media (clips/, cutouts/, fonts/, audio/) — ignored in Git
+│   ├── public\                   ← Media (clips/, cutouts/, audio/) — tracked via Git LFS
 │   ├── build\                    ← Remotion bundle output (ignored in Git)
 │   └── node_modules\             ← Dependencies + .remotion headless shell cache
-├── out\                          ← Rendered MP4 outputs (ignored in non-LFS Git)
-├── previews\                     ← Preview stills (v4/, v5/, v4_stills/ — ignored in Git)
-├── scripts\                      ← Node helper scripts (preview_v4.js, preview_v5.js)
+├── out\                          ← Rendered MP4s, cover-v5.png, carousels/v5/ (Git LFS)
+├── previews\                     ← Preview stills (v4/, v5/, v4_stills/) — Git LFS
+├── scripts\                      ← Helper scripts (preview_v4/5.js, render_carousel_v5.js, export_chat_archive.py)
 ├── downloads\                    ← Source downloads on Peeyush PC (aftermovie etc.)
-├── .brain\                       ← 🧠 Shared brain (tracked in Git)
+├── .brain\                       ← 🧠 Shared brain (SESSION, DECISIONS, WORKAROUNDS, ASSETS, SKILLS, IDEAS, PLUGINS_AND_SKILLS, CONTINUITY_HANDOFF, CHAT_FULL_ARCHIVE, TEAMWORK_RUN_LOG)
 ├── .agents\                      ← Antigravity skills (tracked in Git)
 │   └── skills\
-│       └── elevated-reel\
+│       ├── elevated-reel\
+│       │   └── SKILL.md
+│       ├── elevated-research\
+│       │   └── SKILL.md
+│       └── social-publish\
 │           └── SKILL.md
 ├── AGENTS.md                     ← Auto-loaded rules for Antigravity
 ├── SETUP.md                      ← Collaborator onboarding guide

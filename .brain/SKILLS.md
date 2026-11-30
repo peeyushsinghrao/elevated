@@ -8,6 +8,10 @@
 | Skill | Location | Purpose |
 |-------|----------|---------|
 | `elevated-reel` | `.agents/skills/elevated-reel/SKILL.md` | Full Remotion reel pipeline: build, render, quality check, Duker-style graphics |
+| `elevated-research` | `.agents/skills/elevated-research/SKILL.md` *(mirrored in `~/.gemini/config/skills/`)* | Autonomous YouTube/IG/X/Reddit Free Fire trend scan -> 5 Duker Reel+Carousel briefs in `.brain/IDEAS.md` |
+| `social-publish` | `.agents/skills/social-publish/SKILL.md` *(mirrored in `~/.gemini/config/skills/`)* | On-demand `"post on our social"` workflow: renders/verifies MP4 + 1080×1350 Carousels, asks caption approval, dispatches via Zapier MCP |
+
+> See [`.brain/PLUGINS_AND_SKILLS.md`](./PLUGINS_AND_SKILLS.md) for installed Antigravity Marketplace plugins (`Zapier` `antigravity-plugins-partners/plugin/zapier`) and OAuth setup checklist.
 
 ---
 

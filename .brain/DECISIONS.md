@@ -64,7 +64,7 @@
 |---|----------|-----------|
 | D23 | **Public GitHub repo** | `peeyushsinghrao/elevated` (previously referenced as `elevated-esports-reel`, updated in commit `2563a39d`) |
 | D24 | **Both push to main directly** | Simple 2-person team (`peeyushsinghrao` + `samaysharma29`). Always pull before push. |
-| D25 | **Non-LFS media policy (updated from Git LFS)** | Per commit `2563a39d` ("remove LFS requirement"), binary media (`app/public/` clips/cutouts/audio, `out/*.mp4`, `previews/*.png`) stay local and ignored in `.gitignore` so non-LFS Git stays lightweight |
+| D25 | **Full Git LFS media sync (`app/public/`, `out/`, `previews/`)** | Updated 2026-11-30 per user instruction: all clips, cutouts, audio, rendered MP4s, covers, carousels, and preview PNGs are tracked via Git LFS (`git lfs install`) so cloning gives a 100% turnkey workspace; only `node_modules/`, `app/build/`, temp dirs, and `*.zip` stay ignored |
 | D26 | **Skill lives in `.agents/skills/elevated-reel/`** | Auto-loaded by Antigravity when project folder is active workspace |
 | D27 | **AGENTS.md at repo root** | Auto-loaded by Antigravity — enforces rules without user needing to tell AI |
 | D28 | **Brain auto-updated at session end + every 30 mins** | Never lose context. Collaborator always has latest |

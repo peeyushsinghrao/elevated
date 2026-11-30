@@ -160,15 +160,15 @@ cd C:\project\elevated-v3\app
 
 ---
 
-## Large Binary Media (Non-LFS Local Workflow)
+## Full Media & Git LFS Sync Workflow
 
-Per repo commit `2563a39d` ("remove LFS requirement"), large binary media are stored locally and **excluded from non-LFS Git** via `.gitignore`:
-- `out/*.mp4` — rendered reels (`elevated-reel-v4*.mp4`, `elevated-reel-v5*.mp4`)
-- `app/public/` — source clips (`.mp4`), cutouts (`.png`), audio (`.wav`, `.mp3`), fonts
-- `previews/` — local preview PNG stills (`previews/v4/`, `previews/v5/`)
-- `C:/tmp-remotion/` and `D:/tmp-remotion/` — Remotion temp frame caches
+Per user instruction (2026-11-30), **all media assets, renders, carousels, and preview stills are tracked via Git LFS** (`.gitattributes` + `git lfs install`):
+- `out/` — rendered reels (`elevated-reel-v4*.mp4`, `elevated-reel-v5*.mp4`), `cover-v5.png`, and `out/carousels/v5/slide-1..5.png` (Git LFS)
+- `app/public/` — source clips (`.mp4`), cutouts (`.png`), audio (`.wav`, `.mp3`) (Git LFS)
+- `previews/` — local preview PNG stills (`previews/v4/`, `previews/v5/`) (Git LFS)
+- `app/build/`, `node_modules/`, `C:/tmp-remotion/`, `D:/tmp-remotion/`, and `*.zip` remain ignored in `.gitignore`.
 
-Never force-add `*.mp4` or large media packs to non-LFS Git; transfer clips/cutouts/renders out-of-band (Drive/WhatsApp/direct). Small PNG covers/stills may be added explicitly if needed.
+Before pulling on a fresh machine, run `git lfs install` once so all large videos, audio masters, and PNG decks download automatically (with `elevated-assets.zip` on Google Drive kept as backup).
 
 ---
 

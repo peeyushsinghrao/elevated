@@ -6,6 +6,7 @@ import { ElevatedReelV4 } from './ElevatedReelV4';
 import { ElevatedReelV5 } from './ElevatedReelV5';
 import { ReelCover01, Carousel01Slide, HighlightIconCover } from './stills/InstagramGraphics';
 import { ReelCover01V3 } from './stills/CoverV3';
+import { ReelCover02V5, Carousel02Slide } from './stills/CarouselV5';
 import { FPS, DURATION_IN_FRAMES } from './data/timeline';
 import { DURATION_IN_FRAMES as V3_DURATION, FPS as V3_FPS } from './data/timelineV3';
 import { DURATION_IN_FRAMES_V4, FPS_V4 } from './data/timelineV4';
@@ -54,6 +55,12 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
 
       <Folder name="Covers-and-Carousels">
+        <Still id="ReelCover02V5" component={ReelCover02V5} width={1080} height={1920} />
+        <Still id="Carousel02Slide1" component={Carousel02Slide} width={1080} height={1350} defaultProps={{ slideNumber: 1 }} />
+        <Still id="Carousel02Slide2" component={Carousel02Slide} width={1080} height={1350} defaultProps={{ slideNumber: 2 }} />
+        <Still id="Carousel02Slide3" component={Carousel02Slide} width={1080} height={1350} defaultProps={{ slideNumber: 3 }} />
+        <Still id="Carousel02Slide4" component={Carousel02Slide} width={1080} height={1350} defaultProps={{ slideNumber: 4 }} />
+        <Still id="Carousel02Slide5" component={Carousel02Slide} width={1080} height={1350} defaultProps={{ slideNumber: 5 }} />
         <Still id="ReelCover01V3" component={ReelCover01V3} width={1080} height={1920} />
         <Still id="ReelCover01" component={ReelCover01} width={1080} height={1920} />
         <Still id="Carousel01Slide1" component={Carousel01Slide} width={1080} height={1350} defaultProps={{ slideNumber: 1 }} />

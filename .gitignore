@@ -1,34 +1,20 @@
-# Node
+# Node dependencies & bundler output (regenerated via npm install + remotion bundle)
 node_modules/
 npm-debug.log*
-app/package-lock.json
-
-# Remotion build (can be rebuilt)
 app/build/
 
-# Temp files
+# Temp files & zip archives
 D:/tmp-remotion/
 C:/tmp-remotion/
 *.tmp
 *.zip
 
-# OS files
+# OS & IDE clutter
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# IDE
 .vscode/settings.json
 .idea/
-
-# Large binary media, local previews & rendered MP4s (non-LFS Git hygiene)
-out/*.mp4
-previews/
-app/public/
-
-# Scripts output
 scripts/*.js.map
 
-# Antigravity app data (local only)
-# Note: .brain/ is INTENTIONALLY tracked — it's the shared brain
-# Note: .agents/ is INTENTIONALLY tracked — skills shared with team
+# Note: app/public/, out/, previews/, scripts/, .brain/, .agents/ are INTENTIONALLY tracked (large binaries via Git LFS).

@@ -68,10 +68,12 @@
 
 ## 🚧 Current Status (What's Next)
 
-- **V4 (`ElevatedRecruitmentReelV4`)**: Rendered & verified (`out/elevated-reel-v4-web.mp4`).
-- **Reel 2 (`ElevatedReelV5`)**: Implemented, previewed (20 stills), rendered (`out/elevated-reel-v5-web.mp4`), and verified.
-- **Shared Memory & Local Git Hygiene (M5)**: `.brain/` and `COLLAB.md` updated with dual `D:\` + `C:\` machine workflows; `C:\project\elevated esp\PROJECT_MEMORY.md` retired to `PROJECT_MEMORY.RETIRED.md`; clean local commits created as `samaysharma29` (no `out/*.mp4` or `app/public/` in non-LFS Git).
-- **Next**: Review `out/elevated-reel-v4-web.mp4` and `out/elevated-reel-v5-web.mp4` for publishing, or push clean source/docs commits to `origin/main` after coordinating with `peeyushsinghrao`.
+- **V4 (`ElevatedRecruitmentReelV4`)**: Rendered & verified (`out/elevated-reel-v4-web.mp4`, tracked via Git LFS).
+- **Reel 2 (`ElevatedReelV5`) + Cover + 5-Slide Carousel**: Implemented (`CarouselV5.tsx`), previewed (20 stills), rendered (`out/elevated-reel-v5-web.mp4`, `out/cover-v5.png`, `out/carousels/v5/slide-1..5.png`), and verified.
+- **Video 3+ Content Research (`elevated-research`)**: Live 4-platform research logged in `.brain/IDEAS.md` (5 Duker Reel+Carousel briefs; **Idea #1 — Zone 4 30-Second Edge-Lock Rule** recommended next).
+- **Skills & Social Automation**: Created `.agents/skills/elevated-research/SKILL.md` and `.agents/skills/social-publish/SKILL.md`; Zapier plugin (`antigravity-plugins-partners/plugin/zapier`) installed on Samay PC with IG/YouTube/Reddit actions enabled (pending OAuth login; see `.brain/PLUGINS_AND_SKILLS.md`).
+- **Full A-to-Z Continuity Archive & Git LFS Push**: Exported scrubbed chat/thinking logs (`.brain/CHAT_FULL_ARCHIVE.md`, `.brain/TEAMWORK_RUN_LOG.md`, `.brain/CONTINUITY_HANDOFF.md`) and enabled full Git LFS media tracking (`app/public/`, `out/`, `previews/`) pushed to `peeyushsinghrao/elevated`.
+- **Next**: Complete `/zapier-connect` OAuth sign-ins to publish Reel 2 + Carousel to IG/YouTube/X/Reddit, OR lock in Idea #1 from `.brain/IDEAS.md` for Video 3.
 
 ---
 
@@ -163,4 +165,5 @@ ffmpeg -y -i <OUT>\<OUTPUT>.mp4 -c copy -movflags +faststart <OUT>\<OUTPUT>-web.
 | 2026-11-27 | `peeyushsinghrao` | Reverse-engineered reference reel, built Remotion project structure |
 | 2026-11-28 | `peeyushsinghrao` | Fixed all clips/cutouts, built V4, wrote `CoverV3`, rendered preview stills, aborted full render, pivoted to Reel 2 collab setup |
 | 2026-11-28 | `samaysharma29` | Onboarded on `C:\project\elevated-v3`; created `scripts/preview_v4.js` (15 stills), diagnosed Rust 4MB cache eviction, rendered & verified `ElevatedRecruitmentReelV4` (`out/elevated-reel-v4-web.mp4`, 2430f, 40.50s); extracted Reel 2 VO (`voiceover-v5-raw.mp3`) & timestamped Hinglish transcript |
-| 2026-11-29 | `samaysharma29` | Benchmarked 4 Duker IG Reels, planned & grilled Reel 2 (`ElevatedReelV5`), baked `master-v5.wav` (`-14.0 LUFS`, `bed-cyberpunk.mp3` `-ss 12.1`), built `ElevatedReelV5.tsx` / `ActsV5.tsx` / `timelineV5.ts`, verified 20 stills (`previews/v5/`), rendered & verified `out/elevated-reel-v5-web.mp4` (2160f, 36.00s), updated `.brain/` & `COLLAB.md`, retired `PROJECT_MEMORY.md`, committed locally |
+| 2026-11-29 | `samaysharma29` | Benchmarked 4 Duker IG Reels, planned & grilled Reel 2 (`ElevatedReelV5`), baked `master-v5.wav` (`-14.0 LUFS`, `bed-cyberpunk.mp3` `-ss 12.1`), built `ElevatedReelV5.tsx` / `ActsV5.tsx` / `timelineV5.ts`, verified 20 stills (`previews/v5/`), rendered & verified `out/elevated-reel-v5-web.mp4` (2160f, 36.00s), updated `.brain/` & `COLLAB.md`, retired `PROJECT_MEMORY.md`, started `/zapier-connect`, generated 5 Video 3+ briefs (`.brain/IDEAS.md`), created `elevated-research` skill |
+| 2026-11-30 | `samaysharma29` | Built `CarouselV5.tsx` (`ReelCover02V5` + 5× `1080×1350` Carousel slides), created `social-publish` skill & `PLUGINS_AND_SKILLS.md`, exported full scrubbed chat + thinking logs (`CHAT_FULL_ARCHIVE.md`, `TEAMWORK_RUN_LOG.md`, `CONTINUITY_HANDOFF.md`), enabled Git LFS for all media (`app/public/`, `out/`, `previews/`) and pushed everything to `origin/main` |

@@ -79,9 +79,9 @@ When user says "done", "bye", "stopping", "pausing", or after 30 mins of active 
 ## Session Start Protocol — MANDATORY (Do This Every Time)
 
 ### For peeyushsinghrao (returning sessions):
-1. git -C D:\elevated-v3 pull origin main
-2. Read .brain/SESSION.md
-3. Read .brain/DECISIONS.md (skim for new entries)
+1. `git -C D:\elevated-v3 pull origin main && git -C D:\elevated-v3 lfs pull` (or `C:\project\elevated-v3` on Samay's PC)
+2. Read `.brain/CONTINUITY_HANDOFF.md` and `.brain/SESSION.md`
+3. Read `.brain/DECISIONS.md` & `.brain/PLUGINS_AND_SKILLS.md` (skim for new entries/plugins)
 4. Confirm: "I'm caught up. Here's where we are: [2-line summary]. Ready to continue."
 5. Then proceed.
 
